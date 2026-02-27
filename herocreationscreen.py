@@ -102,7 +102,7 @@ class HeroCreationScreen():
             self.levelUpButtons.append(button.Button(self.makeText("Level Up"), callBack = hero.levelUp, tooltipName="Level Up!", tooltipText="Level up this hero. The HP and stats will increase. Maximum level of 50."))
     def drawUI(self, surface):
         row = 0
-        self.curTime = time.clock()
+        self.curTime = time.perf_counter()
 
 
         for x in range(len(self.nameButtons)):
@@ -133,7 +133,7 @@ class HeroCreationScreen():
                     self.spriteIndex = 0
                 else:
                     self.spriteIndex += 1
-                self.lastTime = time.clock()
+                self.lastTime = time.perf_counter()
         self.addHeroButton.draw(surface)
         self.toBattleButton.draw(surface)
         if self.drawtoolTip:

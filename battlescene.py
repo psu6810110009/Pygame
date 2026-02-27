@@ -1,3 +1,4 @@
+#battlescene.py
 import pygame, party, button, activeHeroEvent, targetevent, battlepartymanager, zoneevent, random, imageevent, herostatusevent, moveanimation, phase, herobattlestats, moveevent
 import isoboard
 from pygame.locals import *
@@ -7,6 +8,7 @@ import endstatslayer
 import cloud
 import time
 import choicebox
+import sys
 
 class BattleScene:
     def __init__(self, surface, party1 = party.getAi(), party2 = party.getAi(), aion = True):
@@ -18,7 +20,7 @@ class BattleScene:
         self.phase.addSubPhase(phase.Phase("Placement"))
         self.phaseCount = 0
         self.order = []
-        self.lastTime = time.clock()
+        self.lastTime = time.perf_counter()
         self.centered = False
         self.surface = surface
         self.determineInitiative()
@@ -249,6 +251,7 @@ class BattleScene:
         for event in pygame.event.get():
             if event.type == QUIT:
                     pygame.quit()
+                    sys.exit()
             if event.type == MOUSEMOTION and self.partyManager.checkHero(self.getActiveHero()) == 1:
                 self.choiceBox.clearHighlights()
                 choice = self.choiceBox.collidepoint(event.pos)
@@ -258,7 +261,7 @@ class BattleScene:
                 if self.phase.getName() != "Placement" and self.phase.getSubPhase().getName() != "Animation":
                     for x in self.order:
                         if x.collidepoint(event.pos):
-                            print "mousing over"
+                            print("mousing over")
                             x.selected = True
                             self.mouseOver = x
                             break
@@ -473,7 +476,7 @@ class BattleScene:
     def drawPhase(self):
         pass
     def drawActiveHero(self, surface):
-        currtime = time.clock()
+        currtime = time.perf_counter()
         if currtime - self.lastTime > .2:
             self.battleStatsI += 1
             self.lastTime = currtime
@@ -481,7 +484,7 @@ class BattleScene:
                 self.battleStatsI = 0
         h = self.getActiveHero()
         if self.mouseOver != None:
-            print "getting here"
+            print("getting here")
             b = herobattlestats.HeroBattleStats(self.mouseOver, 0, self.surface.get_rect().height - 100)
         else:
             b = herobattlestats.HeroBattleStats(h, 0, self.surface.get_rect().height - 100)
@@ -547,7 +550,7 @@ class BattleScene:
                     self.getActiveHero().draw(surface, True)
                 node = self.heroAnimation.animate(surface)
                 if node != None:
-                    print node.getID()
+                    print(node.getID())
                     for x in range(len(self.hexBoard.tiles)):
                         for y in range(len(self.hexBoard.tiles[x])):
                             if self.hexBoard.tiles[x][y].getID() == node.getID():

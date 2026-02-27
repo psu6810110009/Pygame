@@ -1,3 +1,4 @@
+#healingspell.py
 import spell
 class HealingSpell(spell.Spell):
     def __init__(self, name, target, effects = [], heal = 10):

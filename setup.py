@@ -79,7 +79,7 @@ class BuildExe:
         lines = 0
         for f in onlyfiles:
             x = f.split(".")
-            print x
+            print (x)
             if x[1] != "py":
                 pass
             else:

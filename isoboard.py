@@ -7,7 +7,7 @@ class IsoBoard:
         self.rows = rows
         self.cols = cols
         self.size = size
-        self.lastTime = time.clock()
+        self.lastTime = time.perf_counter()
         self.totalTiles = 0
         self.animationEquation = None
         self.selectedTile = None

@@ -9,13 +9,13 @@ class AllChat:
     def getRecentMessages(self):
         returns = []
         for x in self.messages[-1:0:-1]:
-            if time.clock() - x.getTimeStamp() < 5:
+            if time.perf_counter() - x.getTimeStamp() < 5:
                 returns.append(x)
             else:
                 break
         return returns
 class ChatMessage:
-    def __init__(self, ide, name, message, timestamp = time.clock()):
+    def __init__(self, ide, name, message, timestamp = time.perf_counter()):
         self.message = message
         self.id = ide
         self.name = name

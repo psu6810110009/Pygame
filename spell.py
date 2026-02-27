@@ -1,3 +1,4 @@
+#spell.py
 class Spell:
     def __init__(self, name, damage, effects = [], rang = 2, aoe = 1):
         self.type = "spell"

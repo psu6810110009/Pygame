@@ -1,3 +1,4 @@
+#hero.py
 import random, math, sword, shortbow, buckler, chainmail, heroconfigscreen, pygame, time
 from globalvars import *
 import hpbar
@@ -43,7 +44,7 @@ class Hero:
         self.shield = buckler.Buckler()
         self.armor = chainmail.ChainMail()
         self.spellsMastered = []
-        self.lastTime = time.clock()
+        self.lastTime = time.perf_counter()
         self.hpBar = hpbar.HPBar(self.maxhp, self.currentHp, 0, 0)
         self.i = 0
         self.updateModifyers()
@@ -51,7 +52,7 @@ class Hero:
         self.attackMod = 0
         self.hitChanceMod = 1
         self.armorMod = 0
-        print self.spellEffects
+        print(self.spellEffects)
         for x in self.spellEffects:
             if x.isAttackMod():
                 self.attackMod += x.getAmt()
@@ -72,7 +73,7 @@ class Hero:
     def addSpellEffect(self, e):
         self.spellEffects.append(e)
     def heal(self, amt):
-        print "healing..."
+        print("healing...")
         if self.currentHp + amt > self.maxhp:
             self.currentHp = self.maxhp
         else:
@@ -264,7 +265,7 @@ class Hero:
         if not self.isDead():
             if self.selected:
                 pass
-            currtime = time.clock()
+            currtime = time.perf_counter()
             if self.direction == 1:
                 sprites = self.activeHeroClass.getD1Sprites()
             elif self.direction == 2:

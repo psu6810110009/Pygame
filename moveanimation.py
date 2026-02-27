@@ -30,8 +30,8 @@ class MoveAnimation(heroanimation.HeroAnimation):
         self.endTile = endTile
         self.shadow = pygame.image.load("images/shadow.png")
         self.shadowRect = pygame.Rect(self.x, self.y, self.shadow.get_rect().width, self.shadow.get_rect().height)
-        self.lastTime = time.clock()
-        self.curTime = time.clock()
+        self.lastTime = time.perf_counter()
+        self.curTime = time.perf_counter()
         self.working = True
         self.node = None
         self.nextNode = None
@@ -87,7 +87,7 @@ class MoveAnimation(heroanimation.HeroAnimation):
         return total_path[::-1]
 
     def animate(self, surface):
-        self.curTime = time.clock()
+        self.curTime = time.perf_counter()
         if self.curTime - self.lastTime > .125 and self.working == True:
             if self.node != None:
                 pass

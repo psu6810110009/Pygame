@@ -16,14 +16,14 @@ class Vector:
 class SmokeParticleManager:
     def __init__(self, x, y):
         self.particles = []
-        self.lastUpdate = time.clock()
+        self.lastUpdate = time.perf_counter()
         self.x = x
         self.y = y
         self.images = [pygame.image.load("images/medium_red_particle.png"),
                        pygame.image.load("images/medium_blue_particle.png"),
                        pygame.image.load("images/medium_grey_particle.png")]
     def createSmokeEffect(self):
-        currtime = time.clock()
+        currtime = time.perf_counter()
         while len(self.particles) < 100 and currtime - self.lastUpdate > .05:
             self.addParticle(SmokeParticleEffect(self.images[2], (self.x-10,self.y - 15), Vector(0,0), Vector(0, -1), 3))
             self.lastUpdate = currtime
@@ -60,8 +60,8 @@ class SmokeParticleEffect:
         self.initialImage = self.image
         self.x = self.rect.x
         self.y = self.rect.y
-        self.lastUpdate = time.clock()
-        self.firstUpdate = time.clock()
+        self.lastUpdate = time.perf_counter()
+        self.firstUpdate = time.perf_counter()
         self.size = 1
         self.alpha = 255
         self.image.set_alpha(self.alpha)
@@ -75,7 +75,7 @@ class SmokeParticleEffect:
         temp.set_alpha(opacity)
         target.blit(temp, location)
     def update(self):
-        currupdate = time.clock()
+        currupdate = time.perf_counter()
         if self.lastUpdate == None:
             self.lastUpdate = currupdate
         if currupdate - self.lastUpdate > .02:
@@ -124,8 +124,8 @@ class GalaxyParticle:
         self.initialImage = self.image
         self.x = self.rect.x
         self.y = self.rect.y
-        self.lastUpdate = time.clock()
-        self.firstUpdate = time.clock()
+        self.lastUpdate = time.perf_counter()
+        self.firstUpdate = time.perf_counter()
         self.size = 1
         self.alpha = 255
         self.image.set_alpha(self.alpha)
@@ -144,7 +144,7 @@ class GalaxyParticle:
         self.acceleration = a
 
     def update(self):
-        currupdate = time.clock()
+        currupdate = time.perf_counter()
         if self.lastUpdate == None:
             self.lastUpdate = currupdate
         elif currupdate - self.lastUpdate > .2:
@@ -163,12 +163,12 @@ class GalaxyParticleManager:
     def __init__(self, x, y, ttl, particleImage):
         self.ttl = ttl
         self.particles = []
-        self.lastUpdate = time.clock()
+        self.lastUpdate = time.perf_counter()
         self.x = x
         self.y = y
         self.dead = False
         self.changedCenter = False
-        self.startTime = time.clock()
+        self.startTime = time.perf_counter()
         self.image = particleImage
     def die(self):
         self.dead = True
@@ -193,13 +193,13 @@ class GalaxyParticleManager:
         self.y = y
         self.changedCenter = True
     def createGalaxyEffect(self):
-        currtime = time.clock()
+        currtime = time.perf_counter()
         while len(self.particles) < 20 and currtime - self.lastUpdate > .05:
             self.particles.append(GalaxyParticle(image = self.image, origin = (self.x+random.randrange(-20,20), self.y+random.randrange(-20,20)), velocity = .01,
                                                  angle = random.randrange(0, 360), ttl = 4, size = random.randrange(0, 5)))
             self.lastUpdate = currtime
     def update(self):
-        curTime = time.clock()
+        curTime = time.perf_counter()
         for x in range(len(self.particles)):
             try:
                 self.particles[x].update()

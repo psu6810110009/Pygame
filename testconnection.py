@@ -37,6 +37,6 @@ try:
 finally:
     sock.close()
     pass
-print received
+print (received)
 for x in received:
     pass

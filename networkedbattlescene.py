@@ -30,14 +30,14 @@ class NetworkedBattleScene(battlescene.BattleScene):
         else:
             return False
     def sendToServer(self, data):
-        print data
+        print (data)
         HOST, PORT = "localhost", 9999
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         try:
             sock.connect((HOST, PORT))
             sock.sendall(data + "\n")
             received = sock.recv(10000)
-            print "recieved: {}".format(received)
+            print ("recieved: {}".format(received))
         finally:
             sock.close()
         received = ast.literal_eval(received)
@@ -52,7 +52,7 @@ class NetworkedBattleScene(battlescene.BattleScene):
             self.draw(self.surface)
             pygame.display.update()
     def enemyTurn(self):
-        curTime = time.clock()
+        curTime = time.perf_counter()
     def getHeroByID(self, ID):
         for x in self.heroes:
             if x.getID() == ID:
@@ -60,7 +60,7 @@ class NetworkedBattleScene(battlescene.BattleScene):
     def getHeroesInGame(self):
         data = self.DataFrameFactory("getHeroesInGame", {"gameID" : self.ide})
         ret = self.sendToServer(data)["heroes"]
-        print ret
+        print (ret)
         return ret
     def getHeroes(self):
         data = self.DataFrameFactory("getHeroes", {"gameID" : self.ide})

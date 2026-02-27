@@ -5,12 +5,12 @@ onlyfiles = [ f for f in listdir(mypath) if isfile(join(mypath,f)) ]
 lines = 0
 for f in onlyfiles:
     x = f.split(".")
-    print x
+    print (x)
     if x[1] != "py":
         pass
     else:
         for line in open(f):
             lines += 1
             if "font" in line:
-                print line
-print lines
+                print (line)
+print (lines)

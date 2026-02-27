@@ -40,7 +40,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
         c.close()
         cnx.close()
     def handle(self):
-        print "got request"
+        print ("got request")
         # self.request is the TCP socket connected to the client
         self.data = self.request.recv(4096).strip()
         try:
@@ -102,7 +102,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
                     self.request.sendall(DataFrame(Header(0, "failed")).toString())
             if conHeader.reqtype == "testConnectToGame":
                 gameID, playerID, jsons = self.testConnectToGame(d["data"])
-                print "connect to game response: {}, {}, {}".format(gameID, playerID, jsons)
+                print ("connect to game response: {}, {}, {}".format(gameID, playerID, jsons))
                 if len(jsons) > 0:
                     self.request.sendall(DataFrame(Header(0, "success"), {"gameID" : str(gameID), "playerID" : playerID, "heroes" : jsons}).toString())
                 else:
@@ -157,7 +157,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
         c = cnx.cursor()
         c.execute(payload)
         for heroID in c:
-            print "HERO ID: {}".format(heroID)
+            print ("HERO ID: {}".format(heroID))
             return heroID[0]
     def sendParty(self, data):
         gameID = data["gameID"]
@@ -203,14 +203,14 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
         return ret
     def getHeroesInGame(self, data):
         gameID = data["gameID"]
-        print "Got hero request for gameID: {}".format(gameID)
+        print ("Got hero request for gameID: {}".format(gameID))
         payload = "select heroID from heroesingames where GameID = "+str(gameID)+";"
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
         c.execute(payload)
         heroes = []
         for heroID in c:
-            print "SQL Request for heroID: {}".format(heroID[0])
+            print ("SQL Request for heroID: {}".format(heroID[0]))
             payload = "select * from heroes where heroID = {};".format(heroID[0])
             cnx2 = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
             c2 = cnx2.cursor()
@@ -220,7 +220,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
                 heroes.append(he.getJSON())
             c2.close()
             cnx2.close()
-        print "Heroes: {}".format(heroes)
+        print ("Heroes: {}".format(heroes))
         return {"heroes" : heroes}
     def sendTileChoice(self, data):
         playerID = data["id"]
@@ -241,7 +241,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
     def connectToGame(self, data):
         playerID = data["playerID"]
         gameID = data["gameID"]
-        print "Player ID Connect To Game: {}".format(playerID)
+        print ("Player ID Connect To Game: {}".format(playerID))
         heroes = self.determineHeroOrder(gameID)
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
@@ -251,7 +251,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
         return 1
     def testConnectToGame(self, data):
         playerID = data["playerID"]
-        print "Player ID Connect To Game: {}".format(playerID)
+        print ("Player ID Connect To Game: {}".format(playerID))
         payload = "select id, player2 from currentgames where player1 = {};".format(int(playerID))
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
@@ -302,7 +302,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
             heroes.append(h)
         return heroes
     def createMatch(self, data):
-        print data
+        print (data)
         ID = data["gameID"]
         player1 = data["player1"]
         player2 = data["player2"]
@@ -375,7 +375,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
     def challenge(self, data):
         lobbyid = data["lobby"]
         playerid = data["id"]
-        print lobbyid, playerid
+        print (lobbyid, playerid)
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
         payload = ("update lobbies set player2=" + str(playerid) + " where id = "+str(lobbyid)+";")
@@ -414,7 +414,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
         returnVal = DataFrame(Header(0, "failed"), {"reason": "Bad username or password"}).toString()
         name = data["name"]
         loginpassword = data["password"]
-        print "Attempting to login with: " + name + " : " + loginpassword
+        print ("Attempting to login with: " + name + " : " + loginpassword)
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
         payload = ("select id, username, password from accounts;")
@@ -428,8 +428,8 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
     def registerAccount(self, data):
         name = data["name"]
         password = data["password"]
-        print password
-        print "Attempting to register: " + name + " : " +  password
+        print (password)
+        print ("Attempting to register: " + name + " : " +  password)
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
         payload = ("select username, password from accounts;")
@@ -450,7 +450,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
     def getRecentChatData(self):
         cnx = mysql.connector.connect(user = "myuser", password = "mypass", host = "localhost", port = "8080", database="teleria")
         c = cnx.cursor()
-        payload = ("select messageid, name, message from AllChat where timestamp > " + str(int(time.clock())-10) + ";")
+        payload = ("select messageid, name, message from AllChat where timestamp > " + str(int(time.perf_counter())-10) + ";")
         c.execute(payload)
         chats = {}
         for ide, name, message in c:
@@ -485,7 +485,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
             payload = ("select username from accounts where id = " + str(x[1]) + ";")
             c.execute(payload)
             for username in c:
-                print username
+                print (username)
                 players.append(username[0])
 
         l = []
@@ -493,7 +493,7 @@ class MyTCPHandler(SocketServer.BaseRequestHandler):
             l.append(lobby.Lobby(lobbies[x][0], players[x]))
         c.close()
         cnx.close()
-        print l
+        print (l)
         return {"lobbyCount" : len(l), "lobbies" : [x.toString().encode('ascii','ignore').replace("'", "") for x in l]}
         # just send back the same data, but upper-cased
 

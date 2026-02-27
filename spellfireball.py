@@ -1,3 +1,4 @@
+#spellfireball.py
 __author__ = 'Admin'
 import spell
 

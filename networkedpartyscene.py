@@ -70,7 +70,7 @@ class HeroCreationScreen():
             sock.close()
         received = ast.literal_eval(received)
         if received["header"]["reqtype"] == "success":
-            print received["data"]["heroID"]
+            print (received["data"]["heroID"])
             hero.setID(int(received["data"]["heroID"]))
             self.error = False
         else:

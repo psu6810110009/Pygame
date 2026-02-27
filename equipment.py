@@ -1,3 +1,4 @@
+#equipment.py
 class Equipment:
     def __init__(self, name, spell = None):
         self.name = name

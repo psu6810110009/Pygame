@@ -1,3 +1,4 @@
+#sword.py
 from meleeequipment import *
 import firstaid
 class Sword(MeleeWeapon):

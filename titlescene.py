@@ -68,7 +68,7 @@ class TitleScene:
 
     def register(self):
         HOST, PORT = "localhost", 9999
-        print self.passwordChars
+        print (self.passwordChars)
         data = networking.DataFrame(networking.Header(1, "registerAccount"),
                                     {"name": self.userChars, "password": self.passwordChars}).toString()
 
@@ -86,7 +86,7 @@ class TitleScene:
             sock.close()
         received = ast.literal_eval(received)
         if received["header"]["reqtype"] == "success":
-            print "Success"
+            print ("Success")
             self.error = False
         else:
             self.error = True

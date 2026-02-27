@@ -9,7 +9,7 @@ class HexBoard:
         self.generateBoard()
         self.setNeighbors()
         self.animationEquation = None
-        self.lastTime = time.clock()
+        self.lastTime = time.perf_counter()
     def getTileIndeces(self, tile):
         for row in range(len(self.tiles)):
             for col in range(len(self.tiles[row])):

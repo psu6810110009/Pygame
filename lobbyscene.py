@@ -66,7 +66,7 @@ class LobbyScene:
             for h in received["data"]["heroes"]:
                 
                 p.addHero(hero.createFromJSON(ast.literal_eval(h)))
-            print self.player.getID()
+            print (self.player.getID())
             self.createGame(ide, received["data"]["playerID"], self.player.getID())
             b = networkedbattlescene.NetworkedBattleScene(ide, self.surface, self.player, player.Player(received["data"]["playerID"], "Opponent", p), self.party, p)
             self.error = False
@@ -107,10 +107,10 @@ class LobbyScene:
 
             # Receive data from the server and shut down
             received = sock.recv(4096)
-            print received
+            print (received)
         finally:
             sock.close()
-        print received
+        print (received)
         received = ast.literal_eval(received)
         if received["header"]["reqtype"] == "success":
             p = party.Party(player.Player(received["data"]["playerID"], "Opponent", None))
@@ -123,8 +123,8 @@ class LobbyScene:
             return 0
         
     def lobbyKeepAlive(self):
-        lastTime = time.clock()
-        lastTimeDots = time.clock()
+        lastTime = time.perf_counter()
+        lastTimeDots = time.perf_counter()
         alive = True
         self.makeSearchingText()
         while alive:
@@ -132,7 +132,7 @@ class LobbyScene:
             pygame.draw.rect(self.surface, (128,128,128), self.searchingTextRect)
             self.surface.blit(self.searchingText, self.searchingTextRect)
             pygame.display.update()
-            currtime = time.clock()
+            currtime = time.perf_counter()
             if currtime - lastTime > 5:
                 if self.lobbyCheckForChallenge():
                     alive = False
